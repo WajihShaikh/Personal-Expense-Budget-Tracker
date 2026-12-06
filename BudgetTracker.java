@@ -342,7 +342,12 @@ public class BudgetTracker extends JFrame implements ActionListener {
             spentNote.setText(expenses.size() + " expenses");
         }
 
-        if (left < 0) {
+        if (budget == 0) {
+            leftValue.setText("Rs. 0");
+            leftValue.setForeground(textDark);
+            leftNote.setText("set a budget first");
+            leftNote.setForeground(textLight);
+        } else if (left < 0) {
             leftValue.setForeground(red);
             leftNote.setText("You are over budget!");
             leftNote.setForeground(red);
@@ -911,6 +916,9 @@ public class BudgetTracker extends JFrame implements ActionListener {
         infoBudget.setText("Rs. " + format(budget));
         infoSpent.setText("Rs. " + format(spent));
         infoLeft.setText("Rs. " + format(left));
+        if (budget == 0) {
+            infoLeft.setText("Rs. 0");
+        }
         infoDays.setText(days + "");
 
         if (left > 0) {
@@ -919,7 +927,7 @@ public class BudgetTracker extends JFrame implements ActionListener {
             infoDaily.setText("Rs. 0");
         }
 
-        if (left < 0) {
+        if (budget > 0 && left < 0) {
             infoLeft.setForeground(red);
         } else {
             infoLeft.setForeground(green);
@@ -1057,6 +1065,13 @@ public class BudgetTracker extends JFrame implements ActionListener {
     public static void main(String[] args) {
         UIManager.put("ComboBox.selectionBackground", new Color(224, 231, 255));
         UIManager.put("ComboBox.selectionForeground", new Color(30, 41, 59));
-        new BudgetTracker();
+        BudgetTracker app = new BudgetTracker();
+
+        // when it runs on the website we open it full size
+        if (args.length > 0 && args[0].equals("web")) {
+            Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
+            app.setMinimumSize(new Dimension(800, 500));
+            app.setBounds(0, 0, screen.width, screen.height);
+        }
     }
 }

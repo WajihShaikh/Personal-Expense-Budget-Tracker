@@ -20,7 +20,11 @@ A desktop app made in Java (Swing) as my 1st semester project. It helps you writ
 |---|---|---|
 | ![](screenshots/add.png) | ![](screenshots/list.png) | ![](screenshots/budget.png) |
 
-## How to run
+## Try it online
+
+The real Java app also runs in the browser (no install needed) using [CheerpJ](https://cheerpj.com). Open `app.html` on the deployed site. The first load takes around 20-30 seconds while Java downloads. Expenses are saved in the browser so they stay after a refresh.
+
+## How to run on your computer
 
 You need Java 8 or newer installed.
 
