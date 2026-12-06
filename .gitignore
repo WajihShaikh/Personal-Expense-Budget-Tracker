@@ -1,0 +1,8 @@
+*.class
+expenses.txt
+.idea/
+.vscode/
+nbproject/
+out/
+bin/
+.vercel
